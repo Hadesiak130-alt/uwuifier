@@ -9,6 +9,7 @@ std::string endings[] = {"UwU", "OwO", "x3", ">:3", ":3", ">w<", "^w^", "rawr~",
 
 int main(int argc, char *argv[]) {
     bool fileMode = false;
+    int oneinn = 2;
     if (sodium_init() < 0) return 1;
     std::string source;
     if (argc > 1 && std::string(argv[1]) == "-s") {
@@ -18,30 +19,46 @@ int main(int argc, char *argv[]) {
         source = std::string((std::istreambuf_iterator<char>(file)), std::istreambuf_iterator<char>());
         fileMode = true;
     }
+    if (argc > 3 && std::string(argv[3]) == "-n") {
+        oneinn = std::stoi(argv[4]);
+    }
     Tokenizer token(source);
-    token.tokenize();
+    std::string output;
+
     for (const auto& t : token.tokens) {
-        //std::cout << "Token: " << token.get(t) << " Type: " << static_cast<int>(t.type) << std::endl;
+        std::string part = source.substr(t.start, t.end - t.start);
+
         if (t.type == TokenType::Word) {
-            if (randombytes_uniform(2) == 0) {
-                for (size_t i = t.start; i < t.end; ++i) {
-                    if (source[i] == 'l' || source[i] == 'r') {
-                        source[i] = 'w';
-                    } else if (source[i] == 'L' || source[i] == 'R') {
-                        source[i] = 'W';
-                    }
+            if (randombytes_uniform(oneinn) == 0) {
+                for (char& c : part) {
+                    if (c == 'l' || c == 'r') c = 'w';
+                    else if (c == 'L' || c == 'R') c = 'W';
                 }
             }
         }
+
+        output += part;
+
+        if (t.type == TokenType::Punctuation) {
+            if (randombytes_uniform(oneinn) == 0) {
+                output += " " + endings[randombytes_uniform(
+                    sizeof(endings) / sizeof(endings[0])
+                )];
+                output += " ";
+            }
+        }
     }
-    if (randombytes_uniform(2)) {
-        source.append(" " + endings[randombytes_uniform(sizeof(endings) / sizeof(endings[0]))]);
+
+    if (randombytes_uniform(oneinn) == 0) {
+        output += " " + endings[randombytes_uniform(
+            sizeof(endings) / sizeof(endings[0])
+        )];
     }
-    if (fileMode) {
-        std::ofstream file(argv[2]);
-        file << source;
-    } else {
-        std::cout << source << std::endl;
-    }
+        if (fileMode) {
+            std::ofstream file(argv[2]);
+            file << output;
+        } else {
+            std::cout << output << std::endl;
+        }
     return 0;
 }
