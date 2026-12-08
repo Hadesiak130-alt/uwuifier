@@ -54,11 +54,11 @@ int main(int argc, char *argv[]) {
             sizeof(endings) / sizeof(endings[0])
         )];
     }
-        if (fileMode) {
+    if (fileMode) {
             std::ofstream file(argv[2]);
             file << output;
         } else {
             std::cout << output << std::endl;
-        }
+    }
     return 0;
 }
