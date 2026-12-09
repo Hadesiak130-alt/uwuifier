@@ -5,9 +5,9 @@
 #include <iostream>
 #include <fstream>
 
-std::string endings[0] = {};
+// TODO: Idfk
 
-std::string words;
+std::string endings[0] = {};
 
 std::ifstream file("./words/endings.txt");
 
@@ -69,10 +69,10 @@ int main(int argc, char *argv[]) {
         )];
     }
     if (fileMode) {
-            std::ofstream file(argv[2]);
-            file << output;
-        } else {
-            std::cout << output << std::endl;
+        std::ofstream file(argv[2]);
+        file << output;
+    } else {
+        std::cout << output << std::endl;
     }
     return 0;
 }
