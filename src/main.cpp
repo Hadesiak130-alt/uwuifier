@@ -5,9 +5,23 @@
 #include <iostream>
 #include <fstream>
 
-std::string endings[] = {"UwU", "OwO", "x3", ">:3", ":3", ">w<", "^w^", "rawr~", "nya~", "nyaa~", "nuzzles", "nuzzles you", "nuzzles uwu", "nuzzles owo", "nuzzles x3", "nuzzles >w<", "nuzzles ^w^", "nuzzles rawr~", "nuzzles nya~", "nuzzles nyaa~"};
+std::string endings[0] = {};
+
+std::string words;
+
+std::ifstream file("./words/endings.txt");
 
 int main(int argc, char *argv[]) {
+
+    if (file.is_open()) {
+        std::string line;
+        while (std::getline(file, line)) {
+            endings[sizeof(endings) / sizeof(endings[0])] = line;
+        }
+        file.close();
+    } else {
+        std::cerr << "Unable to open endings.txt" << std::endl;
+    }
     bool fileMode = false;
     int oneinn = 2;
     if (sodium_init() < 0) return 1;
